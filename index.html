@@ -24,7 +24,7 @@
 
         <h2 class="section-title">Basic Information</h2>
 
-        <form action="#" method="POST" novalidate enctype="multipart/form-data">
+        <form action="#" method="POST" enctype="multipart/form-data">
           
           <div class="row two">
             <div>
@@ -44,7 +44,7 @@
             </div>
             <div>
               <label for="phone">Phone</label>
-              <input id="phone" name="phone" type="tel" placeholder="9121XXXXXX" />
+              <input id="phone" name="phone" type="tel" inputmode="numeric" pattern="\d{10}" maxlength="10" placeholder="9121XXXXXX" />
             </div>
           </div>
 
@@ -92,7 +92,7 @@
          
           <div class="row">
             <label for="pincode">Postal Code</label>
-            <input id="pincode" name="pincode" type="text"  />
+            <input id="pincode" name="pincode" type="text" inputmode="numeric" pattern="\d{6}" maxlength="6" />
           </div>
 
           <div class="row">
@@ -164,12 +164,12 @@
             
             <label>Primary Skills</label>
             <div class="skills-grid">
-              <label class="skill"><input type="checkbox" name="skills" value="HTML" /><span>HTML</span></label>
-              <label class="skill"><input type="checkbox" name="skills" value="CSS" /><span>CSS</span></label>
-              <label class="skill"><input type="checkbox" name="skills" value="JavaScript" /><span>JavaScript</span></label>
-              <label class="skill"><input type="checkbox" name="skills" value="React" /><span>React</span></label>
-              <label class="skill"><input type="checkbox" name="skills" value="Node.js" /><span>Node.js</span></label>
-              <label class="skill"><input type="checkbox" name="skills" value="SQL" /><span>SQL</span></label>
+              <label class="skill"><input type="checkbox" name="skills[]" value="HTML" /><span>HTML</span></label>
+              <label class="skill"><input type="checkbox" name="skills[]" value="CSS" /><span>CSS</span></label>
+              <label class="skill"><input type="checkbox" name="skills[]" value="JavaScript" /><span>JavaScript</span></label>
+              <label class="skill"><input type="checkbox" name="skills[]" value="React" /><span>React</span></label>
+              <label class="skill"><input type="checkbox" name="skills[]" value="Node.js" /><span>Node.js</span></label>
+              <label class="skill"><input type="checkbox" name="skills[]" value="SQL" /><span>SQL</span></label>
             </div>
           </div>
 
@@ -190,8 +190,8 @@
         
           <div class="row">
             <label for="resume">Upload Resume</label>
-            <input id="resume" name="resume" type="file" accept=".pdf,.doc,.docx" />
-            <div class="file-note">Allowed: .pdf, .doc, .docx — Max file size 5 MB</div>
+            <input id="resume" name="resume" type="file" accept=".pdf,.doc,.docx" aria-describedby="file-note" />
+            <div id="file-note" class="file-note">Allowed: .pdf, .doc, .docx — Max file size 5 MB</div>
           </div>
 
           <br>
@@ -246,3 +246,4 @@
   </div>
 </body>
 </html>
+
